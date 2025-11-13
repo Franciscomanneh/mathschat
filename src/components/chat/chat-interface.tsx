@@ -72,7 +72,7 @@ export function ChatInterface() {
   };
 
   const handleModeSelect = async (mode: Mode) => {
-    if (isLoading || !context.subject || !context.topic) return;
+    if (isLoading || !context.subject) return;
     setIsLoading(true);
     
     const selectedMode = modes.find(m => m.value === mode);
@@ -94,7 +94,7 @@ export function ChatInterface() {
       let content;
       switch (mode) {
         case 'lesson':
-          const lessonResult = await generateShortLesson({ subject: context.subject, topic: context.topic });
+          const lessonResult = await generateShortLesson({ subject: context.subject, topic: context.subject });
           content = <div className="prose prose-sm max-w-none" dangerouslySetInnerHTML={{ __html: lessonResult.lesson.replace(/\n/g, '<br />') }} />;
           break;
         case 'quiz':
