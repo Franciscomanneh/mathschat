@@ -42,7 +42,7 @@ Subject: {{{subject}}}
 
 Each question should have 4 options, and you should indicate the correct answer.
 Output in JSON format, including a "questions" array with "question", "options", and "correctAnswer" fields for each question.
-Follow the schema descriptions for the output format.`, 
+Follow the schema descriptions for the output format.`,
 });
 
 const generateQuizQuestionsFlow = ai.defineFlow(

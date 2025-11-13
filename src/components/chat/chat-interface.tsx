@@ -26,7 +26,7 @@ const modes: { label: string; value: Mode }[] = [
 
 export function ChatInterface() {
   const [messages, setMessages] = useState<Message[]>([]);
-  const [context, setContext] = useState<ConversationContext>({ stage: 'awaiting_subject', subject: null });
+  const [context, setContext] = useState<ConversationContext>({ stage: 'awaiting_subject', subject: null, topic: null });
   const [inputValue, setInputValue] = useState('');
   const [isLoading, setIsLoading] = useState(false);
   const { toast } = useToast();
@@ -59,7 +59,7 @@ export function ChatInterface() {
   const handleSubjectSelect = (subject: string) => {
     if (isLoading) return;
     addUserMessage(`I'd like to study ${subject}.`);
-    setContext({ stage: 'awaiting_mode', subject });
+    setContext({ stage: 'awaiting_mode', subject: subject, topic: subject });
 
     setTimeout(() => {
       addBotMessage(
@@ -72,7 +72,7 @@ export function ChatInterface() {
   };
 
   const handleModeSelect = async (mode: Mode) => {
-    if (isLoading || !context.subject) return;
+    if (isLoading || !context.subject || !context.topic) return;
     setIsLoading(true);
     
     const selectedMode = modes.find(m => m.value === mode);
@@ -94,7 +94,7 @@ export function ChatInterface() {
       let content;
       switch (mode) {
         case 'lesson':
-          const lessonResult = await generateShortLesson({ subject: context.subject, topic: context.subject });
+          const lessonResult = await generateShortLesson({ subject: context.subject, topic: context.topic });
           content = <div className="prose prose-sm max-w-none" dangerouslySetInnerHTML={{ __html: lessonResult.lesson.replace(/\n/g, '<br />') }} />;
           break;
         case 'quiz':
@@ -148,7 +148,7 @@ export function ChatInterface() {
     } else {
       addUserMessage('Switch Topic');
       setTimeout(() => {
-        setContext({ stage: 'awaiting_subject', subject: null });
+        setContext({ stage: 'awaiting_subject', subject: null, topic: null });
         addBotMessage(
           <>
             <p className="mb-4">Alright! What subject would you like to help with now?</p>

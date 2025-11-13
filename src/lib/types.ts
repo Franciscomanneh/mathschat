@@ -16,6 +16,7 @@ export type ConversationStage =
 export interface ConversationContext {
   stage: ConversationStage;
   subject: string | null;
+  topic: string | null;
 }
 
 export type Subject = 'Math' | 'English' | 'Science';

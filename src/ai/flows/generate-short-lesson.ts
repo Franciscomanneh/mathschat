@@ -38,7 +38,7 @@ const generateShortLessonPrompt = ai.definePrompt({
   Subject: {{{subject}}}
   Topic: {{{topic}}}
 
-  The lesson should be clear, concise, and easy to understand.`, 
+  The lesson should be clear, concise, and easy to understand.`,
 });
 
 const generateShortLessonFlow = ai.defineFlow(
